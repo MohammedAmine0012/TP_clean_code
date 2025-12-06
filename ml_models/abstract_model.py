@@ -5,7 +5,7 @@ import numpy as np
 
 class MLModel(ABC):
     """
-    Abstract base class for all machine learning models.
+    Aaabstract base class for all machine learning models.
     All models must implement the _build_estimator method.
     """
     
