@@ -2,7 +2,7 @@
 Output formatting utilities.
 """
 
-from typing import Dict, Any, List
+from typing import Dict
 import numpy as np
 from config.constants import DISPLAY_CONSTANTS, CLASS_LABELS
 
