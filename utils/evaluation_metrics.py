@@ -13,8 +13,6 @@ from sklearn.metrics import (
     confusion_matrix, 
     classification_report,
     roc_auc_score,
-    roc_curve,
-    precision_recall_curve,
     average_precision_score
 )
 
@@ -171,7 +169,7 @@ def calculate_all_metrics(y_true: Union[np.ndarray, List],
         try:
             metrics['roc_auc'] = calculate_roc_auc(y_true, y_proba)
             metrics['average_precision'] = calculate_average_precision(y_true, y_proba)
-        except Exception as e:
+        except Exception:
             metrics['roc_auc'] = None
             metrics['average_precision'] = None
     
@@ -202,19 +200,19 @@ def print_metrics(y_true: Union[np.ndarray, List],
     print(f"Recall:    {metrics['recall']:.4f}")
     print(f"F1 Score:  {metrics['f1_score']:.4f}")
     
-    print(f"\nConfusion Matrix:")
+    print("\nConfusion Matrix:")
     cm = np.array(metrics['confusion_matrix'])
-    print(f"                 Predicted")
+    print("                 Predicted")
     if target_names and len(target_names) == 2:
         print(f"                 {target_names[0]:<10} {target_names[1]:<10}")
         print(f"Actual {target_names[0]:<10} {cm[0][0]:4d}       {cm[0][1]:4d}")
         print(f"       {target_names[1]:<10} {cm[1][0]:4d}       {cm[1][1]:4d}")
     else:
-        print(f"                 No    Yes")
+        print("                 No    Yes")
         print(f"Actual No    {cm[0][0]:4d}  {cm[0][1]:4d}")
         print(f"       Yes   {cm[1][0]:4d}  {cm[1][1]:4d}")
     
-    print(f"\nClassification Report:")
+    print("\nClassification Report:")
     if target_names:
         print(classification_report(y_true, y_pred, target_names=target_names))
     else:

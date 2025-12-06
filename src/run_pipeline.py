@@ -15,7 +15,7 @@ from ml_models import LogisticRegressionClassifier, RandomForestClassifier
 from ml_models.data_loader import ClinicalDataLoader
 from utils.logger import Logger
 from utils.formatter import OutputFormatter
-from config.constants import DISPLAY_CONSTANTS, CLASS_LABELS
+from config.constants import DISPLAY_CONSTANTS
 from config.settings import DEFAULT_CONFIG
 
 

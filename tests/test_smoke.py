@@ -1,4 +1,3 @@
-import numpy as np
 from sklearn.datasets import make_classification
 from ml_models import LogisticRegressionClassifier, RandomForestClassifier
 from workflows.model_trainer import ModelTrainer

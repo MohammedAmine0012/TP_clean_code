@@ -2,8 +2,6 @@
 Constants used throughout the application.
 """
 
-from typing import Dict, Any
-
 PATHS = {
     'DATASET': 'datasets/clinical_data.csv',
     'MODELS_DIR': 'saved_models',

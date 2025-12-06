@@ -2,7 +2,6 @@
 Logging utility for the application.
 """
 
-from typing import Optional
 import sys
 
 
