@@ -6,7 +6,6 @@ from ml_models.abstract_model import MLModel
 from utils.validators import validate_training_data, validate_model
 from utils.logger import Logger, NullLogger
 from config.constants import PATHS
-from config.settings import DEFAULT_CONFIG
 
 
 class ModelTrainer:
