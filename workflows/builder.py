@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional, Any, Dict, Tuple
+from typing import Optional, Any, Dict
 
 import numpy as np
 
