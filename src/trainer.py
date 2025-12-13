@@ -17,6 +17,10 @@ from workflows.model_evaluator import ModelEvaluator  # noqa: E402
 from ml_models.data_loader import ClinicalDataLoader  # noqa: E402
 from ml_models import LogisticRegressionClassifier  # noqa: E402
 from utils.logger import Logger  # noqa: E402
+from ml_models.strategies import (  # noqa: E402
+    LogisticRegressionStrategy,
+    SVMStrategy,
+)
 
 
 def train_with_model_trainer(logger: Logger) -> Dict[str, Any]:
@@ -45,9 +49,24 @@ def train_with_builder(logger: Logger) -> Dict[str, Any]:
         VirusModelBuilder(logger=logger)
         .with_dataset()               # choose dataset (defaults to config path)
         .load_and_prepare()           # load & prepare data
-        .with_logistic_regression()   # choose model (or .with_random_forest())
+        # Choose model via Strategy (no if/else):
+        .with_strategy(LogisticRegressionStrategy())
         .train(save_model=False)      # train; set save_model=True to persist
         .evaluate(verbose=True)       # evaluate and print metrics
+    )
+    system = builder.build()
+    return system.metrics or {}
+
+
+def train_with_builder_svm(logger: Logger) -> Dict[str, Any]:
+    """Example: Use SVM via Strategy with optional overrides."""
+    builder = (
+        VirusModelBuilder(logger=logger)
+        .with_dataset()
+        .load_and_prepare()
+        .with_strategy(SVMStrategy(), overrides={"C": 1.0, "kernel": "rbf"})
+        .train(save_model=False)
+        .evaluate(verbose=True)
     )
     system = builder.build()
     return system.metrics or {}
