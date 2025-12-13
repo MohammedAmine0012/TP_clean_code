@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional, Any, Dict, Tuple
+from typing import Optional, Any, Dict
 
 import numpy as np
 
@@ -12,6 +12,7 @@ from workflows.model_evaluator import ModelEvaluator
 from utils.logger import Logger, NullLogger
 from config.constants import PATHS
 from config.settings import DEFAULT_CONFIG
+from ml_models.strategies import ModelStrategy
 
 
 @dataclass
@@ -83,6 +84,11 @@ class VirusModelBuilder:
 
     def with_model(self, model: MLModel) -> VirusModelBuilder:
         self._model = model
+        return self
+
+    def with_strategy(self, strategy: ModelStrategy, overrides: Optional[Dict[str, Any]] = None) -> VirusModelBuilder:
+        """Select a model via a Strategy implementation."""
+        self._model = strategy.build(overrides=overrides)
         return self
 
     # Training stage
